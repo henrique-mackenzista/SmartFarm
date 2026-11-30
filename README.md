@@ -7,7 +7,7 @@ Professor: Wallace Rodrigues de Santana.
 
 **Equipe:** Henrique Storai · Gabriel Athia · Pedro Kihara
 
-> 🎥 **Vídeo de demonstração:** https://www.youtube.com/watch?v=qSY8k8FFGFU&feature=youtu.be
+> 🎥 **Vídeo de apresentação:** https://youtu.be/c_Xx-OrByjk
 > 🔌 **Simulação no Wokwi:** https://wokwi.com/projects/481041963496115201 · https://wokwi.com/projects/481041940209331201
 
 ---
@@ -26,8 +26,6 @@ O SmartFarm decide **quando irrigar com base na condição real do solo**:
 - registra o tempo de cada acionamento para estimar o volume de água usado e compará-lo com uma rotina fixa — o indicador de eficiência da meta 6.4;
 - envia alertas pelo Telegram e mostra tudo em dashboards no Grafana;
 - responde a consultas por um [bot no Telegram](docs/bot-telegram.md), com menu de botões: status geral, umidade, nível do reservatório, chuva prevista, estado da bomba e economia de água.
-
-> 📄 **Artigo completo (N2):** [SmartFarm-Artigo-N2.pdf](docs/SmartFarm-Artigo-N2.pdf) ([versão .docx](docs/SmartFarm-Artigo-N2.docx)) · primeira entrega: [N1](docs/SmartFarm-Artigo-N1.pdf)
 
 ## Meta 6.4 da ONU e o indicador do projeto
 
@@ -52,7 +50,7 @@ flowchart LR
     I --> G["Grafana<br/>dashboards"]
 ```
 
-Os endereços (FQDN e IP) de cada elemento estão na Seção 2.9 do [artigo](docs/SmartFarm-Artigo-N2.pdf) e em [docs/arquitetura.md](docs/arquitetura.md).
+Os endereços (FQDN e IP) de cada elemento estão em [docs/arquitetura.md](docs/arquitetura.md).
 
 ### Estrutura de tópicos MQTT
 
@@ -124,8 +122,6 @@ O que cada painel mostra e por que ele existe: [docs/dashboards.md](docs/dashboa
 
 | Documento | Conteúdo |
 |---|---|
-| [Artigo N2 (PDF)](docs/SmartFarm-Artigo-N2.pdf) · [.docx](docs/SmartFarm-Artigo-N2.docx) | artigo completo |
-| [Artigo N1 (PDF)](docs/SmartFarm-Artigo-N1.pdf) · [.docx](docs/SmartFarm-Artigo-N1.docx) | primeira entrega, corrigida |
 | [arquitetura.md](docs/arquitetura.md) | onde roda cada serviço e fluxo dos dados |
 | [topicos-mqtt.md](docs/topicos-mqtt.md) | tópicos e formato das mensagens |
 | [regras-de-negocio.md](docs/regras-de-negocio.md) | regras R1 a R7 e como testá-las |
@@ -146,10 +142,6 @@ smartfarm/
 │   ├── banco-de-dados.md          o que é gravado no InfluxDB
 │   ├── dashboards.md              dashboards e painéis do Grafana
 │   ├── bot-telegram.md            comandos do bot, segurança e configuração
-│   ├── SmartFarm-Artigo-N2.docx   artigo completo (segunda entrega)
-│   ├── SmartFarm-Artigo-N2.pdf    o mesmo artigo em PDF
-│   ├── SmartFarm-Artigo-N1.docx   primeira entrega, corrigida
-│   ├── SmartFarm-Artigo-N1.pdf    o mesmo artigo em PDF
 │   └── img/                       diagramas e capturas de tela
 ├── dispositivos/
 │   ├── README.md                  ligações, adaptações e como usar no Wokwi
