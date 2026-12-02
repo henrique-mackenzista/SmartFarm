@@ -21,6 +21,18 @@ O protótipo roda sem servidores próprios: os dispositivos são simulados no Wo
 
 Os ESP32 simulados no Wokwi rodam na nuvem do Wokwi e acessam a internet pela rede Wokwi-GUEST. Eles não conseguem alcançar um broker instalado no computador da equipe. O HiveMQ público é acessível tanto pelo Wokwi quanto pelo Node-RED local. Para evitar colisões e acessos indevidos, os tópicos e client IDs usam o prefixo `mack10308763` ([detalhes](topicos-mqtt.md)).
 
+## Conexão Wi-Fi e alternativa LoRaWAN
+
+Como o projeto é um protótipo virtual, a conexão Wi-Fi foi adaptada ao simulador. Em vez da rede da propriedade, os dois ESP32 se conectam à rede virtual aberta **Wokwi-GUEST**, sem senha e no canal 6 (o que acelera a associação), e o Wokwi encaminha o tráfego para a Internet:
+
+```cpp
+WiFi.begin("Wokwi-GUEST", "", 6);
+```
+
+Em uma instalação física, basta trocar o nome e a senha da rede no firmware.
+
+Em uma lavoura extensa, porém, o sinal Wi-Fi raramente cobre toda a área. Nesse cenário, o ideal seria usar o **LoRaWAN**, um protocolo de longo alcance e baixo consumo em que gateways convertem os pacotes de rádio em pacotes IP e os encaminham ao servidor de rede ([LoRa Alliance](https://lora-alliance.org/about-lorawan/)). Os sensores do campo transmitiriam por rádio LoRa a um gateway instalado na sede, que repassaria os dados ao mesmo broker MQTT, sem mudar o restante da arquitetura (Node-RED, InfluxDB, Grafana e Telegram). Como o Wokwi não simula rádios LoRa e o objetivo era validar o ciclo completo da aplicação, o protótipo manteve o Wi-Fi.
+
 ## Fluxo dos dados
 
 1. O Dispositivo A publica a telemetria no broker a cada 5 s.
